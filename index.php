@@ -78,14 +78,14 @@ include("includes/header.php");
                     <div class="col-sm-6">
                         <div class="bg-light text-center p-4">
                             <i class="fas fa-calendar-alt fa-4x text-primary"></i>
-                            <h1 class="display-5" data-toggle="counter-up">25</h1>
+                            <h1 class="display-5" data-toggle="counter-up">2</h1>
                             <p class="text-dark text-uppercase mb-0">YEARS EXPERIENCE</p>
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="bg-light text-center p-4">
                             <i class="fas fa-users fa-4x text-primary"></i>
-                            <h1 class="display-5" data-toggle="counter-up">999</h1>
+                            <h1 class="display-5" data-toggle="counter-up">100</h1>
                             <p class="text-dark text-uppercase mb-0">HAPPY CUSTOMERS</p>
                         </div>
                     </div>
@@ -107,26 +107,31 @@ include("includes/header.php");
         </div>
         <div class="row g-4 g-md-0 text-center">
 
-        <?php 
+            <?php 
             $select_query = "SELECT * FROM services ORDER BY service_id";
             $result = mysqli_query($conn, $select_query);
             while ($row = mysqli_fetch_assoc($result)) {
         ?>
-        <div class="col-md-6 col-lg-4">
-            <div class="service-item h-100 p-4 border-bottom border-lg-bottom-0 border-lg-end wow fadeIn" data-wow-delay="0.1s">
-                <img class="img-fluid" src="img/haircut.png" alt="<?php echo $title; ?>">
-                <h3 class="mb-3"><?php echo $row['service_title']; ?></h3>
-                <p class="mb-3"><?php echo $row['service_detail']; ?></p>
-                 <p class="mb-3"><strong>Price: PKR<?php echo $row['service_price']; ?></strong></p>
-                <a class="btn btn-sm btn-primary text-uppercase" href="service_detail.php?id=<?php echo $row['service_id']; ?>">READ MORE <i class="bi bi-arrow-right"></i></a>
+            <div class="col-md-6 col-lg-4">
+                <div class="service-item h-100 p-4 border-bottom border-lg-bottom-0 border-lg-end wow fadeIn"
+                    data-wow-delay="0.1s">
+                    <img class="img-fluid" src="img/haircut.png" alt="<?php echo $title; ?>">
+                    <h3 class="mb-3"><?php echo $row['service_title']; ?></h3>
+                    <p class="mb-3"><?php echo $row['service_detail']; ?></p>
+                    <p class="mb-3"><strong>Price: PKR<?php echo $row['service_price']; ?></strong></p>
+                    <a class="btn btn-sm btn-primary text-uppercase"
+                        href="service_detail.php?id=<?php echo $row['service_id']; ?>">READ MORE <i
+                            class="bi bi-arrow-right"></i></a>
+                </div>
             </div>
-        </div>
-        <?php
+            <?php
             }
         ?>
 
-</div>
+        </div>
+    </div>
 
+</div>
 <!-- Service End -->
 
 
@@ -148,10 +153,13 @@ include("includes/header.php");
                             </div>
                         </div>
                         <div class="col-lg-6">
-                            <p>Treat yourself to a fresh look and enjoy 10% off all our salon services. Whether you are
-                                coming in for a haircut, color, facial, or spa treatment, our skilled team is ready to
+                            <p>Treat yourself to a fresh look and enjoy 10% off all our salon services. Whether
+                                you are
+                                coming in for a haircut, color, facial, or spa treatment, our skilled team is
+                                ready to
                                 pamper you with personalized care.
-                                Book your appointment today to claim your savings and leave feeling refreshed and
+                                Book your appointment today to claim your savings and leave feeling refreshed
+                                and
                                 confident.</p>
                             <a class="btn btn-dark" href="">Get 10% Off</a>
                         </div>
@@ -318,77 +326,136 @@ include("includes/header.php");
                 </div>
             </div>
 
-             <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.7s">
-            <div class="team-item position-relative overflow-hidden">
-                <img class="img-fluid w-100" src="img/team-4.jpg" alt="">
-                <div class="team-overlay">
-                    <p class="text-primary mb-1">PEDICURE SPECIALIST</p>
-                    <h4>HANIA HARIS</h4>
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.7s">
+                <div class="team-item position-relative overflow-hidden">
+                    <img class="img-fluid w-100" src="img/team-4.jpg" alt="">
+                    <div class="team-overlay">
+                        <p class="text-primary mb-1">PEDICURE SPECIALIST</p>
+                        <h4>HANIA HARIS</h4>
 
-                    <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.7s">
-                        <div class="team-item position-relative overflow-hidden">
-                            <img class="img-fluid w-100" src="img/team-4.jpg" alt="">
-                            <div class="team-overlay">
-                                <p class="text-primary mb-1">SKIN CARE SPECIALIST</p>
-                                <h4>`MARIA JAWAD</h4>
+                        <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.7s">
+                            <div class="team-item position-relative overflow-hidden">
+                                <img class="img-fluid w-100" src="img/team-4.jpg" alt="">
+                                <div class="team-overlay">
+                                    <p class="text-primary mb-1">SKIN CARE SPECIALIST</p>
+                                    <h4>`MARIA JAWAD</h4>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
 
         </div>
-       
-        <!-- Team End -->
 
-        <!-- Testimonial Start -->
-        <div class="container-fluid py-5">
-            <div class="container">
-                <div class="text-center wow fadeIn" data-wow-delay="0.2s">
-                    <h1 class="mb-5">WHAT CLIENTS SAY!</h1>
+    </div>
+</div>
+
+<!-- Team End -->
+
+<!-- Testimonial Start -->
+<div class="container-fluid py-5" id="testimonials">
+    <div class="container py-3">
+        <div class="text-center wow fadeIn" data-wow-delay="0.2s">
+            <h6 class="text-uppercase mb-2">Testimonials</h6>
+            <h1 class="mb-5">WHAT CLIENTS SAY!</h1>
+        </div>
+
+        <div class="owl-carousel testimonial-carousel wow fadeIn" data-wow-delay="0.3s">
+            <!-- Testimonial Item 1 -->
+            <div class="testimonial-item bg-light p-4 rounded">
+                <div class="testimonial-content mb-4">
+                    <i class="fa fa-quote-left fa-2x mb-3 d-block" aria-hidden="true"></i>
+                    <p class="mb-0">
+                        I always leave feeling refreshed and confident after visiting Elegance Salon.
+                        The team listens carefully to what I want, keeps the space clean and welcoming,
+                        and delivers great results every single time—whether I am coming in for a quick
+                        trim, color, or full pampering session.
+                    </p>
                 </div>
-                <div class="owl-carousel testimonial-carousel wow fadeIn" data-wow-delay="0.3s">
-                    <div class="text-center bg-light p-4">
-                        <i class="fa fa-quote-left fa-3x mb-3"></i>
-                        <p>"I always leave feeling refreshed and confident after visiting Elegance Salon.
-                            The team listens carefully to what I want, keeps the space clean and welcoming, and delivers
-                            great results every single time—whether I am coming in for a quick trim, color, or full
-                            pampering session."</p>
-                        <img class="img-fluid mx-auto border p-1 mb-3" src="img/testimonial-1.jpg" alt="">
-                        <h4 class="mb-1">AMNA KHAN</h4>
-                        <span>HAIR STYLIST</span>
+                <div class="testimonial-author d-flex align-items-center pt-3 border-top">
+                    <img class="img-fluid rounded-circle border p-1 me-3 flex-shrink-0"
+                         src="img/testimonial-1.jpg"
+                         alt="Portrait of Amna Khan"
+                         style="width: 64px; height: 64px; object-fit: cover;">
+                    <div class="author-info text-start">
+                        <h4 class="h5 mb-1">AMNA KHAN</h4>
+                        <span class="small text-muted">Regular Client</span>
                     </div>
-                    <div class="text-center bg-light p-4">
-                        <i class="fa fa-quote-left fa-3x mb-3"></i>
-                        <p>Clients love haircuts that feel tailored to their face shape, hair texture, and everyday
-                            routine—leaving them with a fresh look and an instant boost in confidence.
-                            They consistently highlight stylists who listen closely, suggest flattering shapes or
-                            layers, and share practical tips on styling and maintenance so the cut still looks great
-                            weeks later. When a cut hits the mark, clients often call it effortless to manage and among
-                            the best they have ever had.</p>
-                        <img class="img-fluid mx-auto border p-1 mb-3" src="img/testimonial-2.jpg" alt="">
-                        <h4 class="mb-1">HADIA SHOAIB</h4>
-                        <span>MENICURE SPECIALIST</span>
-                    </div>
-                    <div class="text-center bg-light p-4">
-                        <i class="fa fa-quote-left fa-3x mb-3"></i>
-                        <p>Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit diam amet diam et eos. Clita erat
-                            ipsum et lorem et sit.</p>
-                        <img class="img-fluid mx-auto border p-1 mb-3" src="img/testimonial-3.jpg" alt="">
-                        <h4 class="mb-1">SABA AHMED</h4>
-                        <span>PEDIURE SPECIALIST</span>
-                    </div>
-                    <div class="text-center bg-light p-4">
-                        <i class="fa fa-quote-left fa-3x mb-3"></i>
-                        <p>Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit diam amet diam et eos. Clita erat
-                            ipsum et lorem et sit.</p>
-                        <img class="img-fluid mx-auto border p-1 mb-3" src="img/testimonial-4.jpg" alt="">
-                        <h4 class="mb-1">ZAINAB ALI</h4>
-                        <span>FACIAL SPECIALIST</span>
-                    </div>
-                </div
+                </div>
+            </div>
 
-        <?php
+            <!-- Testimonial Item 2 -->
+            <div class="testimonial-item bg-light p-4 rounded">
+                <div class="testimonial-content mb-4">
+                    <i class="fa fa-quote-left fa-2x mb-3 d-block" aria-hidden="true"></i>
+                    <p class="mb-0">
+                        Every visit feels personal and relaxing. The stylists take time to understand
+                        what suits my look and daily routine, sharing practical care tips so my hair and
+                        nails stay neat and polished long after my appointment.
+                    </p>
+                </div>
+                <div class="testimonial-author d-flex align-items-center pt-3 border-top">
+                    <img class="img-fluid rounded-circle border p-1 me-3 flex-shrink-0"
+                         src="img/testimonial-2.jpg"
+                         alt="Portrait of Hadia Shoaib"
+                         style="width: 64px; height: 64px; object-fit: cover;">
+                    <div class="author-info text-start">
+                        <h4 class="h5 mb-1">HADIA SHOAIB</h4>
+                        <span class="small text-muted">Manicure &amp; Styling Client</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial Item 3 -->
+            <div class="testimonial-item bg-light p-4 rounded">
+                <div class="testimonial-content mb-4">
+                    <i class="fa fa-quote-left fa-2x mb-3 d-block" aria-hidden="true"></i>
+                    <p class="mb-0">
+                        Such a calm and hygienic salon environment. My pedicure and pampering session
+                        left me completely recharged, and the staff made sure I was comfortable from the
+                        moment I walked in.
+                    </p>
+                </div>
+                <div class="testimonial-author d-flex align-items-center pt-3 border-top">
+                    <img class="img-fluid rounded-circle border p-1 me-3 flex-shrink-0"
+                         src="img/testimonial-3.jpg"
+                         alt="Portrait of Saba Ahmed"
+                         style="width: 64px; height: 64px; object-fit: cover;">
+                    <div class="author-info text-start">
+                        <h4 class="h5 mb-1">SABA AHMED</h4>
+                        <span class="small text-muted">Pedicure Client</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial Item 4 -->
+            <div class="testimonial-item bg-light p-4 rounded">
+                <div class="testimonial-content mb-4">
+                    <i class="fa fa-quote-left fa-2x mb-3 d-block" aria-hidden="true"></i>
+                    <p class="mb-0">
+                        My skin felt noticeably cleaner, softer, and brighter right after my facial.
+                        They recommended gentle care steps that fit my skin without pushing unnecessary
+                        extras.
+                    </p>
+                </div>
+                <div class="testimonial-author d-flex align-items-center pt-3 border-top">
+                    <img class="img-fluid rounded-circle border p-1 me-3 flex-shrink-0"
+                         src="img/testimonial-4.jpg"
+                         alt="Portrait of Zainab Ali"
+                         style="width: 64px; height: 64px; object-fit: cover;">
+                    <div class="author-info text-start">
+                        <h4 class="h5 mb-1">ZAINAB ALI</h4>
+                        <span class="small text-muted">Facial Client</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Testimonial End -->
+
+
+<?php
         include("includes/footer.php");
         ?>

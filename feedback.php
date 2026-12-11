@@ -7,32 +7,13 @@ if (isset($_GET['success'])) {
     $message = "Thank you for your feedback!";
 }
 
-if (isset($_POST['submit'])) {
+if (isset($_POST['save_feedback'])) {
+    extract($_POST);
 
-    $name = $_POST['name'];
-    $email = $_POST['email'];
-    $feedback = $_POST['feedback'];
-
-    if ($name == "" || $email == "" || $feedback == "") {
-
-        $message = "Please fill all fields.";
-
-    } else {
-
-        $query = "INSERT INTO reviews (name, email, message)
-        VALUES ('$name', '$email', '$feedback')";
-
-        if (mysqli_query($conn, $query)) {
-
-            header("Location: feedback.php?success=1");
-            exit();
-
-        } else {
-
-            $message = "Something went wrong!";
-        }
-    }
+   $insert_query = "INSERT INTO feedback (client_name, client_email, message, rating) VALUES ('$name', '$email', '$message', '$rating')";
+    $insert_result = mysqli_query($conn, $insert_query);
 }
+
 ?>
 
 <style>
@@ -211,10 +192,22 @@ if (isset($_POST['submit'])) {
 
             <div class="salon-form-group">
                 <label>Your Feedback</label>
-                <textarea name="feedback" placeholder="YOUR MESSAGE" required></textarea>
+                <textarea name="message" placeholder="YOUR MESSAGE" required></textarea>
             </div>
 
-            <button type="submit" name="submit" class="salon-submit-btn">
+            <div class="salon-form-group">
+                <label>Rating</label>
+                <select name="rating" required>
+                    <option value="">Select Rating</option>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Average</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="1">1 - Very Poor</option>
+                </select>
+            </div>
+
+            <button type="submit" name="save_feedback" class="salon-submit-btn">
                 Submit Feedback
             </button>
 

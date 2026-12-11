@@ -68,14 +68,14 @@
           </li>
 
           <li class="sidebar-menu-item">
-            <a href="users.php" class="sidebar-menu-link" id="menu-inventory" title="Inventory">
+            <a href="purchase_order.php" class="sidebar-menu-link" id="menu-inventory" title="Inventory">
               <i class="bi bi-box-seam"></i>
               <span>Purchase Orders</span>
             </a>
           </li>
 
            <li class="sidebar-menu-item">
-            <a href="users.php" class="sidebar-menu-link" id="menu-inventory" title="Inventory">
+            <a href="feedbacks.php" class="sidebar-menu-link" id="menu-inventory" title="Inventory">
               <i class="bi bi-box-seam"></i>
               <span>Feedback</span>
             </a>
@@ -112,7 +112,7 @@
           </li>
 
           <li class="sidebar-menu-item">
-            <a href="all_appointments.php" class="sidebar-menu-link" id="menu-appointments" title="Appointments">
+            <a href="reports.php" class="sidebar-menu-link" id="menu-appointments" title="Appointments">
               <i class="bi bi-calendar-check"></i>
               <span>Reports & Analytics</span>
             </a>
@@ -137,7 +137,7 @@
           </li>
 
           <li class="sidebar-menu-item">
-            <a href="clients.php" class="sidebar-menu-link" id="menu-clients" title="Clients">
+            <a href="register_client.php" class="sidebar-menu-link" id="menu-clients" title="Clients">
               <i class="bi bi-person-lines-fill"></i>
               <span>REGISTER CLIENT</span>
             </a>
@@ -172,7 +172,7 @@
           </li>
 
           <li class="sidebar-menu-item">
-            <a href="" class="sidebar-menu-link" id="menu-clients" title="Clients">
+            <a href="clients.php" class="sidebar-menu-link" id="menu-clients" title="Clients">
               <i class="bi bi-person-lines-fill"></i>
               <span>CLIENTS</span>
             </a>
@@ -281,10 +281,10 @@
 
       <!-- Right actions -->
       <div class="navbar-actions">
-        <!-- Fullscreen Toggle -->
-        <button class="navbar-action-btn me-1" aria-label="Toggle Fullscreen" id="btn-fullscreen">
+      
+        <!-- <button class="navbar-action-btn me-1" aria-label="Toggle Fullscreen" id="btn-fullscreen">
           <i class="bi bi-arrows-fullscreen"></i>
-        </button>
+        </button> -->
         <div class="dropdown">
           <button class="navbar-action-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
             aria-expanded="false" id="btn-notifications" data-bs-auto-close="outside">

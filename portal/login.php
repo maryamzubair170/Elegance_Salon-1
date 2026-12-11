@@ -1,6 +1,5 @@
 <?php
-session_start();
-include("../config/db.php");
+include("protected_route.php");
 
 if (isset($_POST['LOGIN'])) {
     extract($_POST);
@@ -30,6 +29,8 @@ if (isset($_POST['LOGIN'])) {
                 $_SESSION['stylist_id'] = (int)$stData['stylist_id'];
                 $_SESSION['stylist_name'] = $stData['stylist_name'];
             }
+
+            die;
 
             echo "<script>
                 alert('Login Successful!');

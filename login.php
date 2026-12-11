@@ -5,35 +5,45 @@ if (isset($_POST['login'])) {
     extract($_POST);
 
     $sha1_password = sha1($user_password);
-    $select_query = "SELECT * FROM users WHERE user_email = '$user_email' AND user_password = sha1('$user_password')";
-    $execute = mysqli_query($conn, $select_query);
+    $emailSafe     = mysqli_real_escape_string($conn, $user_email);
 
-    $count_users = mysqli_num_rows($execute);
+    $select_query = "SELECT * FROM users WHERE user_email = '$emailSafe' AND user_password = '$sha1_password'";
+    $execute      = mysqli_query($conn, $select_query);
+    $count_users  = mysqli_num_rows($execute);
 
-     if ($count_users > 0) {
+    if ($count_users > 0) {
         $getData = mysqli_fetch_array($execute);
 
-        $_SESSION["fname"] = $getData['user_firstname'];
-        $_SESSION["lname"] = $getData['user_lastname'];
-        $_SESSION["email"] = $getData['user_email'];
-        $_SESSION["role"] = $getData['user_role'];
-        
-         echo "<script>
-            alert('Login Successful');
-            location.assign('portal/index.php');
-        </script>";
+        $_SESSION['fname']  = $getData['user_firstname'];
+        $_SESSION['lname']  = $getData['user_lastname'];
+        $_SESSION['email']  = $getData['user_email'];
+        $_SESSION['role']   = $getData['user_role'];
+        $_SESSION['status'] = $getData['status'] ?? 'Active';
 
-      
+        $role = strtolower(trim($getData['user_role']));
+
+        if ($role === 'admin' || $role === 'receptionist' || $role === 'stylist') {
+            echo "<script>
+                alert('Login Successful!');
+                location.assign('portal/index.php');
+            </script>";
+            exit;
+        } else {
+            
+            echo "<script>
+                alert('Login Successful!');
+                location.assign('index.php');
+            </script>";
+            exit;
+        }
     } else {
         echo "<script>
             alert('Incorrect Credentials');
             location.assign('login.php');
         </script>";
+        exit;
     }
-
-   
 }
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
